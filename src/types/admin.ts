@@ -40,8 +40,7 @@ export interface AdminOrderListItem {
   totalAmount: Money;
   createdAt: IsoDate;
   user: AdminUserRef;
-  items: Array<{ id: string; quoteId: string | null; quantity: number }>;
-  payments: Payment[];
+  items: Array<{ id: string; quoteId: string | null; quantity: number; product?: { name: string; images?: ProductImage[] } | null }>; payments: Payment[];
   trackingEvents: AdminTrackingEvent[];
 }
 

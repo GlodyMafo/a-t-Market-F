@@ -99,5 +99,7 @@ export const endpoints = {
     uploads: "/api/admin/uploads",
     inventoryMovements: (pid: string) =>
       `/api/admin/inventory/${id(pid)}/movements`,
+    analytics: "/api/admin/analytics"
+
   },
 } as const;

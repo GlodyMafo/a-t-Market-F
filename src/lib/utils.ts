@@ -57,3 +57,16 @@ export function formatRelative(iso: string): string {
   if (Math.abs(days) < 7) return rtf.format(days, "day");
   return date.toLocaleDateString("fr-FR", { dateStyle: "long" });
 }
+
+export const formatCount = (n: number) => new Intl.NumberFormat("fr-FR").format(n);
+
+export const formatPercent = (n: number, digits = 1) => `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: digits }).format(n)} %`;
+
+/** « 1,2 k », « 3 M » : pour les graduations des graphiques. */
+export const formatCompact = (n: number) => new Intl.NumberFormat("fr-FR", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+
+/** « 12 nov. » à partir d'une date « AAAA-MM-JJ » (jour de Lubumbashi, sans décalage de fuseau). */
+export function formatDayLabel(key: string): string {
+  const date = new Date(`${key}T12:00:00Z`);
+  return Number.isNaN(date.getTime()) ? key : date.toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
+}

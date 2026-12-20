@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Globe, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCategories } from "@/features/categories/hooks";
-import { iconForCategory } from "@/lib/category-icons";
 import { prioritizeCategories } from "@/lib/category-priority";
 import { cn } from "@/lib/utils";
 
@@ -57,11 +56,7 @@ export function CategoryBar() {
               <Sparkles className="h-4 w-4" aria-hidden /> Nouveautés
             </Link>
           </li>
-          <li>
-            <Link href="/import" className={cn(pill, "bg-brand-500 text-white hover:bg-brand-600")}>
-              <Globe className="h-4 w-4" aria-hidden /> Importer
-            </Link>
-          </li>
+          
         </ul>
         <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-line" />
 
@@ -75,7 +70,6 @@ export function CategoryBar() {
                   className="flex min-h-11 items-center gap-1.5 whitespace-nowrap px-3 text-sm font-medium text-ink hover:text-brand-600"
                 >
                   {/* Pour que l'icône prenne la même couleur que le texte, remplace "text-brand-500" par "text-current" */}
-                  {createElement(iconForCategory(category.name), { className: "h-4 w-4 text-brand-500", "aria-hidden": true })}
                   {category.name}
                 </Link>
               </li>

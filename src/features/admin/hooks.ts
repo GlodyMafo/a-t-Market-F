@@ -2,7 +2,7 @@
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  addTrackingEvent, approveQuote, getAdminDashboard, getAdminOrder, getAdminStats, getQuoteHistory,
+  addTrackingEvent, approveQuote, getAdminAnalytics, getAdminDashboard, getAdminOrder, getAdminStats, getQuoteHistory,
   getToPurchase, listAdminOrders, listPendingQuotes, rejectQuote,
 } from "@/services/api/admin";
 import type { TrackingStatus } from "@/types/enums";
@@ -76,4 +76,15 @@ export function useAdminMutations() {
   });
 
   return { addTracking, approve, reject };
+}
+
+export function useAdminAnalytics(days: number) {
+  return useQuery({
+    queryKey: [...ADMIN_KEY, "analytics", days],
+    queryFn: ({ signal }) => getAdminAnalytics(days, signal),
+    placeholderData: keepPreviousData,
+    staleTime: 60_000,
+    refetchInterval: 120_000,
+    refetchOnWindowFocus: true,
+  });
 }

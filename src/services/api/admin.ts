@@ -6,6 +6,7 @@ import type {
 import type { TrackingStatus } from "@/types/enums";
 import { api } from "./client";
 import { endpoints } from "./endpoints";
+import type { AdminAnalytics } from "@/types/analytics";
 
 const authed = { auth: "required" as const };
 
@@ -48,4 +49,9 @@ export async function rejectQuote(quoteId: string, adminNotes: string) {
 
 export async function getQuoteHistory(quoteId: string, signal?: AbortSignal) {
   return (await api.get<QuoteRevision[]>(endpoints.admin.quoteHistory(quoteId), { ...authed, signal })).data;
+}
+
+
+export async function getAdminAnalytics(days: number, signal?: AbortSignal) {
+  return (await api.get<AdminAnalytics>(endpoints.admin.analytics, { query: { days }, ...authed, signal })).data;
 }
