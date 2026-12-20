@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
-import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {  useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCategories } from "@/features/categories/hooks";
 import { prioritizeCategories } from "@/lib/category-priority";
 import { cn } from "@/lib/utils";
